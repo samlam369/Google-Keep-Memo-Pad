@@ -4,6 +4,7 @@ const fs = require('fs');
 const { ElectronChromeExtensions } = require('electron-chrome-extensions');
 const Store = require('electron-store').default;
 const { Console } = require('node:console');
+const { installZoomControls } = require('./zoom');
 
 // The launcher's output pipes may close while the app stays in the tray.
 // Keep diagnostic writes from interrupting window and timer operations.
@@ -106,6 +107,7 @@ function createWindow() {
     skipTaskbar: true, // do not show in taskbar
     frame: showTitleBar, // control title bar visibility
   });
+  installZoomControls(mainWindow.webContents);
 
   // Save window bounds on move/resize
   mainWindow.on('move', () => {
@@ -229,6 +231,12 @@ function updateTrayMenu() {
       label: 'Reset Position',
       click: () => {
         resetWindowPosition();
+      },
+    },
+    {
+      label: 'Reset Zoom (100%)',
+      click: () => {
+        mainWindow.webContents.zoomLevel = 0;
       },
     },
     {

@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { testMemoZoom } = require('./zoom.cjs');
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'keep-fullscreen-render-'));
 app.setPath('userData', profile);
@@ -97,6 +98,7 @@ app.whenReady().then(async () => {
   assert.equal(result.reopened, true);
   assert.equal(result.buttons, 1);
   console.log('PASS: cold modal fills viewport, exposes native Close, and handles close/reopen');
+  await testMemoZoom(window.webContents);
 }).then(() => finish(0), (error) => { console.error(error); finish(1); });
 
 function finish(code) {

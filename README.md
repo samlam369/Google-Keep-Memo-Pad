@@ -31,6 +31,14 @@
 - Draggable window region: A subtle transparent margin at the top allows window repositioning even when the title bar is hidden
 - **Manual login required**
 
+### Page zoom on Windows
+
+Press `Ctrl+0` to return to 100% at any time, including during sign-in. You can also right-click the Memo Pad icon in the system tray and choose **Reset Zoom (100%)**.
+
+- Zoom in with `Ctrl+=`, `Ctrl+Shift+=` or `Ctrl` plus the number pad's `+` key.
+- Zoom out with `Ctrl+-` on the main keyboard or number pad.
+- Hold `Ctrl` and scroll up to zoom in or down to zoom out. Scrolling without `Ctrl` moves through the page.
+
 ## Getting Started
 
 ### Prerequisites
@@ -186,6 +194,7 @@ The [extension fork README](https://github.com/samlam369/chrome-google-keep-full
 ## Development
 - Main process: `main.js`
 - Run `npm test` for extension installation/update integration tests. They use temporary local Git repositories and do not contact GitHub or modify the installed extension.
+- Run `npm run test:render` to check fullscreen notes, zoom shortcuts and mouse wheel behavior in a hidden Electron window using local test pages.
 - No auto-update or analytics in initial release
 
 ### Dependency Security Updates
